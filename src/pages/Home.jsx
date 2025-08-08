@@ -4,10 +4,15 @@ import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { ArrowRight, Zap, Coffee, Crown, Star, Users, Award, Heart, Shield, Globe, Calendar, Clock } from 'lucide-react';
 import HeroSlider from '../components/HeroSlider';
+import { useLanguage } from '../contexts/LanguageContext';
+import { getTranslation } from '../translations/translations';
+import { useWhatsApp } from '../components/WhatsAppButton';
 
 gsap.registerPlugin(ScrollTrigger);
 
 const Home = () => {
+  const { currentLanguage } = useLanguage();
+  const { openWhatsApp } = useWhatsApp();
   const heroRef = useRef(null);
   const cupRef = useRef(null);
   const lightningRef = useRef(null);
@@ -136,10 +141,13 @@ const Home = () => {
         <HeroSlider />
       </section>
 
+      {/* Golden divider */}
+      <div className="w-full h-1 bg-zeus-gold"></div>
+
       {/* Hero Content Section */}
       <section 
         ref={heroRef}
-        className="relative min-h-screen flex items-center justify-center overflow-hidden pt-24"
+        className="relative min-h-screen flex items-center justify-center overflow-hidden pt-28"
         style={{
           backgroundImage: `url('/Untitled design (23).png')`,
           backgroundSize: 'cover',
@@ -158,20 +166,19 @@ const Home = () => {
             {/* Launch Badge */}
             <div className="inline-flex items-center gap-3 bg-zeus-gold backdrop-blur-sm border border-zeus-gold/40 rounded-full px-6 py-3 mb-8">
               <div className="w-3 h-3 bg-white rounded-full animate-pulse"></div>
-              <span className="text-zeus-brown font-semibold tracking-wide">LANÇAMENTO OFICIAL</span>
+              <span className="text-zeus-brown font-semibold tracking-wide">{getTranslation('officialLaunch', currentLanguage)}</span>
             </div>
             
             {/* Main Launch Title */}
             <div className="space-y-6">
               <h1 className="hero-title text-4xl md:text-6xl lg:text-7xl font-serif text-white tracking-wider leading-tight font-bold drop-shadow-lg">
-                CAFÉ ZEUS
+                {getTranslation('heroTitle', currentLanguage)}
               </h1>
               <h2 className="hero-subtitle text-xl md:text-3xl lg:text-4xl font-serif text-zeus-gold tracking-wide font-semibold drop-shadow-lg">
-                CHEGANDO EM BREVE
+                {getTranslation('heroSubtitle', currentLanguage)}
               </h2>
               <p className="text-lg md:text-xl text-white/90 max-w-3xl mx-auto leading-relaxed font-medium drop-shadow-lg">
-                Prepare-se para uma nova experiência no mundo do café premium. 
-                O Café Zeus está chegando para elevar seu padrão de qualidade.
+                {getTranslation('heroDescription', currentLanguage)}
               </p>
             </div>
             
@@ -180,7 +187,7 @@ const Home = () => {
               <div className="flex items-center justify-center gap-3 mb-8">
                 <Clock className="text-[#C71C27]" size={32} />
                 <h3 className="text-2xl md:text-3xl font-serif text-[#552B18] tracking-wide font-bold">
-                  CONTAGEM REGRESSIVA
+                  {getTranslation('countdown', currentLanguage)}
                 </h3>
               </div>
               
@@ -196,7 +203,7 @@ const Home = () => {
                       {timeLeft.days.toString().padStart(2, '0')}
                     </div>
                     <div className="text-sm md:text-base text-white uppercase tracking-wide font-medium drop-shadow-lg">
-                      Dias
+                      {getTranslation('days', currentLanguage)}
                     </div>
                   </div>
                 </div>
@@ -212,7 +219,7 @@ const Home = () => {
                       {timeLeft.hours.toString().padStart(2, '0')}
                     </div>
                     <div className="text-sm md:text-base text-white uppercase tracking-wide font-medium drop-shadow-lg">
-                      Horas
+                      {getTranslation('hours', currentLanguage)}
                     </div>
                   </div>
                 </div>
@@ -228,7 +235,7 @@ const Home = () => {
                       {timeLeft.minutes.toString().padStart(2, '0')}
                     </div>
                     <div className="text-sm md:text-base text-white uppercase tracking-wide font-medium drop-shadow-lg">
-                      Minutos
+                      {getTranslation('minutes', currentLanguage)}
                     </div>
                   </div>
                 </div>
@@ -244,7 +251,7 @@ const Home = () => {
                       {timeLeft.seconds.toString().padStart(2, '0')}
                     </div>
                     <div className="text-sm md:text-base text-white uppercase tracking-wide font-medium drop-shadow-lg">
-                      Segundos
+                      {getTranslation('seconds', currentLanguage)}
                     </div>
                   </div>
                 </div>
@@ -252,7 +259,7 @@ const Home = () => {
               
               <div className="mt-8 flex items-center justify-center gap-2 text-[#552B18]">
                 <Calendar size={20} />
-                <span className="text-lg font-medium">31 de Agosto de 2025</span>
+                <span className="text-lg font-medium">{getTranslation('launchDate', currentLanguage)}</span>
               </div>
             </div>
             
@@ -288,19 +295,16 @@ const Home = () => {
             </div>
             
             <h2 className="text-4xl md:text-5xl lg:text-6xl font-serif text-white mb-12 tracking-wider leading-tight">
-              NOSSA HISTÓRIA
+              {getTranslation('ourHistory', currentLanguage)}
             </h2>
             
             <h3 className="text-3xl md:text-4xl font-serif text-white mb-16 tracking-wide">
-              DE <span className="text-zeus-gold">QUALIDADE</span>
+              {getTranslation('ofQuality', currentLanguage)} <span className="text-zeus-gold">{getTranslation('premium', currentLanguage)}</span>
             </h3>
             
             <div className="bg-white/80 border-2 border-zeus-gold/30 p-6 md:p-8 mx-auto max-w-2xl">
               <p className="text-sm md:text-base lg:text-lg text-gray-700 font-serif leading-relaxed italic text-center px-2 md:px-4">
-                "Cultivado nas renomadas regiões produtoras de Minas Gerais, reconhecidas mundialmente pela excelência de seu terroir, 
-                o Café Zeus representa o compromisso com a qualidade premium. Cada grão é cuidadosamente selecionado por 
-                especialistas dedicados à tradição cafeeira brasileira, proporcionando uma experiência sensorial única que atende 
-                aos paladares mais refinados e exigentes do mercado internacional."
+                "{getTranslation('historyDescription', currentLanguage)}"
               </p>
             </div>
             
@@ -313,9 +317,9 @@ const Home = () => {
                   <div className="absolute -top-2 -left-2 w-6 h-6 border-l-2 border-t-2 border-zeus-gold/80"></div>
                   <div className="absolute -top-2 -right-2 w-6 h-6 border-r-2 border-t-2 border-zeus-gold/80"></div>
                 </div>
-                <h3 className="text-2xl font-serif text-white mb-4 tracking-wide">QUALIDADE PREMIUM</h3>
+                <h3 className="text-2xl font-serif text-white mb-4 tracking-wide">{getTranslation('premiumQuality', currentLanguage)}</h3>
                 <p className="text-white/90 font-serif leading-relaxed italic">
-                  "Grãos cuidadosamente selecionados das melhores fazendas de Minas Gerais, garantindo padrões superiores de qualidade e sabor."
+                  "{getTranslation('premiumQualityDesc', currentLanguage)}"
                 </p>
               </div>
               
@@ -327,9 +331,9 @@ const Home = () => {
                   <div className="absolute -top-2 -left-2 w-6 h-6 border-l-2 border-t-2 border-zeus-gold/80"></div>
                   <div className="absolute -top-2 -right-2 w-6 h-6 border-r-2 border-t-2 border-zeus-gold/80"></div>
                 </div>
-                <h3 className="text-2xl font-serif text-white mb-4 tracking-wide">ENERGIA E VITALIDADE</h3>
+                <h3 className="text-2xl font-serif text-white mb-4 tracking-wide">{getTranslation('energyVitality', currentLanguage)}</h3>
                 <p className="text-white/90 font-serif leading-relaxed italic">
-                  "Torra especial que preserva a intensidade e o aroma, proporcionando energia e sabor únicos em cada xícara."
+                  "{getTranslation('energyVitalityDesc', currentLanguage)}"
                 </p>
               </div>
               
@@ -341,9 +345,9 @@ const Home = () => {
                   <div className="absolute -top-2 -left-2 w-6 h-6 border-l-2 border-t-2 border-zeus-gold/80"></div>
                   <div className="absolute -top-2 -right-2 w-6 h-6 border-r-2 border-t-2 border-zeus-gold/80"></div>
                 </div>
-                <h3 className="text-2xl font-serif text-white mb-4 tracking-wide">TRADIÇÃO E INOVAÇÃO</h3>
+                <h3 className="text-2xl font-serif text-white mb-4 tracking-wide">{getTranslation('traditionInnovation', currentLanguage)}</h3>
                 <p className="text-white/90 font-serif leading-relaxed italic">
-                  "Combinamos métodos tradicionais de cultivo com tecnologia moderna para entregar um produto de excelência internacional."
+                  "{getTranslation('traditionInnovationDesc', currentLanguage)}"
                 </p>
               </div>
             </div>
@@ -379,22 +383,25 @@ const Home = () => {
             </div>
             
             <h2 className="text-4xl md:text-5xl lg:text-6xl font-serif text-white mb-8 tracking-wider leading-tight font-bold">
-              NOSSA COLEÇÃO
+              {getTranslation('ourCollection', currentLanguage)}
             </h2>
             
             <h3 className="text-3xl md:text-4xl font-serif text-white mb-12 tracking-wide">
-              <span className="text-zeus-gold">PREMIUM</span>
+              <span className="text-zeus-gold">{getTranslation('premium', currentLanguage)}</span>
             </h3>
             
             <div className="max-w-4xl mx-auto">
               <p className="text-xl md:text-2xl text-white/90 font-serif leading-relaxed italic">
-                Conheça nossa linha premium de cafés especiais, desenvolvida com rigor técnico e expertise para atender aos paladares mais refinados e exigentes do mercado internacional.
+                {getTranslation('collectionDescription', currentLanguage)}
               </p>
             </div>
           </div>
           
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8 sm:gap-10 lg:gap-12 max-w-7xl mx-auto">
-             <div className="relative bg-white/80 backdrop-blur-sm border-4 border-zeus-gold/30 p-10 text-center hover:bg-white/90 hover:border-zeus-gold transition-all duration-700 group transform hover:scale-105">
+             <div className="relative bg-white border-4 border-zeus-gold/30 p-10 text-center hover:bg-white hover:border-zeus-gold transition-all duration-700 group transform hover:scale-105 shadow-2xl">
+               {/* Overlay branco sólido para garantir fundo totalmente branco */}
+               <div className="absolute inset-0 bg-white z-0 rounded-sm"></div>
+               <div className="relative z-10">
                {/* Classical corner ornaments */}
                <div className="absolute top-2 left-2 w-8 h-8 border-l-2 border-t-2 border-zeus-gold/60"></div>
                <div className="absolute top-2 right-2 w-8 h-8 border-r-2 border-t-2 border-zeus-gold/60"></div>
@@ -409,14 +416,18 @@ const Home = () => {
                    className="w-full h-full object-contain drop-shadow-2xl relative z-10"
                  />
                </div>
-               <h3 className="text-3xl font-serif mb-6 text-[#552B18] tracking-wide font-bold">Café Zeus Em Grãos</h3>
+               <h3 className="text-3xl font-serif mb-6 text-[#552B18] tracking-wide font-bold">{getTranslation('grainsTitle', currentLanguage)}</h3>
                 <p className="text-gray-600 font-serif leading-relaxed mb-8 italic text-lg">
-                  Grãos premium selecionados das melhores fazendas e torrados com precisão para preservar a complexidade aromática e o perfil sensorial único.
+                  {getTranslation('grainsDescription', currentLanguage)}
                 </p>
-                <div className="text-[#C71C27] font-serif text-xl tracking-widest border-t border-[#C71C27]/30 pt-4">GRÃOS INTEIROS</div>
+                <div className="text-[#C71C27] font-serif text-xl tracking-widest border-t border-[#C71C27]/30 pt-4">{getTranslation('grainsType', currentLanguage)}</div>
+               </div>
              </div>
              
-             <div className="relative bg-white/80 backdrop-blur-sm border-4 border-zeus-gold/30 p-10 text-center hover:bg-white/90 hover:border-zeus-gold transition-all duration-700 group transform hover:scale-105">
+             <div className="relative bg-white border-4 border-zeus-gold/30 p-10 text-center hover:bg-white hover:border-zeus-gold transition-all duration-700 group transform hover:scale-105 shadow-2xl">
+               {/* Overlay branco sólido para garantir fundo totalmente branco */}
+               <div className="absolute inset-0 bg-white z-0 rounded-sm"></div>
+               <div className="relative z-10">
                {/* Classical corner ornaments */}
                <div className="absolute top-2 left-2 w-8 h-8 border-l-2 border-t-2 border-zeus-gold/60"></div>
                <div className="absolute top-2 right-2 w-8 h-8 border-r-2 border-t-2 border-zeus-gold/60"></div>
@@ -431,14 +442,18 @@ const Home = () => {
                    className="w-full h-full object-contain drop-shadow-2xl relative z-10"
                  />
                </div>
-               <h3 className="text-3xl font-serif mb-6 text-[#552B18] tracking-wide font-bold">Café Zeus Torrado & Moído</h3>
+               <h3 className="text-3xl font-serif mb-6 text-[#552B18] tracking-wide font-bold">{getTranslation('groundTitle', currentLanguage)}</h3>
                 <p className="text-gray-600 font-serif leading-relaxed mb-8 italic text-lg">
-                  Café moído na granulometria perfeita, oferecendo praticidade sem comprometer a qualidade. Pronto para preparo com padrão de excelência.
+                  {getTranslation('groundDescription', currentLanguage)}
                 </p>
-                <div className="text-[#C71C27] font-serif text-xl tracking-widest border-t border-[#C71C27]/30 pt-4">MOÍDO TRADICIONAL</div>
+                <div className="text-[#C71C27] font-serif text-xl tracking-widest border-t border-[#C71C27]/30 pt-4">{getTranslation('groundType', currentLanguage)}</div>
+               </div>
              </div>
              
-             <div className="relative bg-white/80 backdrop-blur-sm border-4 border-zeus-gold/30 p-10 text-center hover:bg-white/90 hover:border-zeus-gold transition-all duration-700 group transform hover:scale-105">
+             <div className="relative bg-white border-4 border-zeus-gold/30 p-10 text-center hover:bg-white hover:border-zeus-gold transition-all duration-700 group transform hover:scale-105 shadow-2xl">
+               {/* Overlay branco sólido para garantir fundo totalmente branco */}
+               <div className="absolute inset-0 bg-white z-0 rounded-sm"></div>
+               <div className="relative z-10">
                {/* Classical corner ornaments */}
                <div className="absolute top-2 left-2 w-8 h-8 border-l-2 border-t-2 border-zeus-gold/60"></div>
                <div className="absolute top-2 right-2 w-8 h-8 border-r-2 border-t-2 border-zeus-gold/60"></div>
@@ -453,11 +468,12 @@ const Home = () => {
                    className="w-full h-full object-contain drop-shadow-2xl relative z-10"
                  />
                </div>
-               <h3 className="text-3xl font-serif mb-6 text-[#552B18] tracking-wide font-bold">Café Zeus Solúvel Sachê</h3>
+               <h3 className="text-3xl font-serif mb-6 text-[#552B18] tracking-wide font-bold">{getTranslation('solubleTile', currentLanguage)}</h3>
                 <p className="text-gray-600 font-serif leading-relaxed mb-8 italic text-lg">
-                  Café solúvel premium em sachês individuais, mantendo toda a qualidade e sabor com máxima praticidade para qualquer ocasião.
+                  {getTranslation('solubleDescription', currentLanguage)}
                 </p>
-                <div className="text-[#C71C27] font-serif text-xl tracking-widest border-t border-[#C71C27]/30 pt-4">SOLÚVEL PREMIUM</div>
+                <div className="text-[#C71C27] font-serif text-xl tracking-widest border-t border-[#C71C27]/30 pt-4">{getTranslation('solubleType', currentLanguage)}</div>
+               </div>
              </div>
            </div>
         </div>
@@ -477,10 +493,10 @@ const Home = () => {
             </div>
             
             <h2 className="text-3xl md:text-5xl lg:text-6xl font-serif mb-8 text-[#552B18] tracking-wide font-bold">
-              AVALIAÇÕES DOS CLIENTES
+              {getTranslation('customerReviews', currentLanguage)}
             </h2>
             <p className="text-2xl text-gray-700 max-w-4xl mx-auto font-serif italic leading-relaxed">
-              Conheça os depoimentos de clientes que comprovaram a qualidade superior do Café Zeus
+              {getTranslation('testimonialsDescription', currentLanguage)}
             </p>
             
             {/* Classical separator */}
@@ -501,11 +517,11 @@ const Home = () => {
               
               <div className="text-[#C71C27] text-xl sm:text-2xl md:text-3xl lg:text-4xl mb-8 group-hover:scale-110 transition-transform duration-500">⭐⭐⭐⭐⭐</div>
               <p className="text-gray-600 mb-8 italic font-serif text-xl leading-relaxed">
-                "Uma experiência sensorial excepcional. O Café Zeus apresenta complexidade aromática e sabor refinado que superam minhas expectativas como apreciadora de cafés especiais."
+                "{getTranslation('testimonial1', currentLanguage)}"
               </p>
               <div className="border-t border-zeus-gold/50 pt-6">
-                 <div className="text-[#552B18] font-serif text-2xl tracking-wide font-bold">MARIA SILVA</div>
-                 <div className="text-gray-500 text-lg font-serif italic mt-2">Apreciadora de Cafés Especiais</div>
+                 <div className="text-[#552B18] font-serif text-2xl tracking-wide font-bold">{getTranslation('testimonial1Author', currentLanguage)}</div>
+                 <div className="text-gray-500 text-lg font-serif italic mt-2">{getTranslation('testimonial1Role', currentLanguage)}</div>
                </div>
             </div>
             
@@ -518,11 +534,11 @@ const Home = () => {
               
               <div className="text-[#C71C27] text-xl sm:text-2xl md:text-3xl lg:text-4xl mb-8 group-hover:scale-110 transition-transform duration-500">⭐⭐⭐⭐⭐</div>
               <p className="text-gray-600 mb-8 italic font-serif text-xl leading-relaxed">
-                "Como sommelier profissional, posso afirmar que o Café Zeus está entre os melhores cafés brasileiros que já degustei. Perfil sensorial extraordinário e qualidade impecável."
+                "{getTranslation('testimonial2', currentLanguage)}"
               </p>
               <div className="border-t border-zeus-gold/50 pt-6">
-                 <div className="text-[#552B18] font-serif text-2xl tracking-wide font-bold">CARLOS MENDES</div>
-                 <div className="text-gray-500 text-lg font-serif italic mt-2">Sommelier de Café</div>
+                 <div className="text-[#552B18] font-serif text-2xl tracking-wide font-bold">{getTranslation('testimonial2Author', currentLanguage)}</div>
+                 <div className="text-gray-500 text-lg font-serif italic mt-2">{getTranslation('testimonial2Role', currentLanguage)}</div>
                </div>
             </div>
             
@@ -535,11 +551,11 @@ const Home = () => {
               
               <div className="text-zeus-gold text-xl sm:text-2xl md:text-3xl lg:text-4xl mb-8 group-hover:scale-110 transition-transform duration-500">⭐⭐⭐⭐⭐</div>
               <p className="text-gray-600 mb-8 italic font-serif text-xl leading-relaxed">
-                "O Café Zeus elevou completamente o padrão da minha rotina matinal. Qualidade excepcional que proporciona uma experiência consistente e refinada a cada xícara."
+                "{getTranslation('testimonial3', currentLanguage)}"
               </p>
               <div className="border-t border-zeus-gold/50 pt-6">
-                 <div className="text-[#552B18] font-serif text-2xl tracking-wide font-bold">ANA COSTA</div>
-                 <div className="text-gray-500 text-lg font-serif italic mt-2">Empresária</div>
+                 <div className="text-[#552B18] font-serif text-2xl tracking-wide font-bold">{getTranslation('testimonial3Author', currentLanguage)}</div>
+                 <div className="text-gray-500 text-lg font-serif italic mt-2">{getTranslation('testimonial3Role', currentLanguage)}</div>
                </div>
             </div>
           </div>
@@ -577,7 +593,7 @@ const Home = () => {
           </div>
           
           <h2 className="text-4xl md:text-6xl lg:text-7xl font-serif mb-8 text-white tracking-wide leading-tight font-bold">
-            EXPERIMENTE A QUALIDADE SUPERIOR
+            {getTranslation('experienceSuperiorQuality', currentLanguage)}
           </h2>
           
           <div className="flex items-center justify-center mb-8">
@@ -587,29 +603,29 @@ const Home = () => {
           </div>
           
           <p className="text-2xl md:text-3xl text-white/90 mb-12 max-w-5xl mx-auto font-serif italic leading-relaxed">
-            Junte-se aos apreciadores que já descobriram a qualidade excepcional do Café Zeus. Transforme seus momentos de degustação em experiências memoráveis e eleve seu padrão de qualidade.
+            {getTranslation('ctaDescription', currentLanguage)}
           </p>
           
           {/* Epic call to action */}
           <div className="flex flex-col lg:flex-row gap-8 justify-center items-center mb-12">
-            <Link 
-              to="/seja-afiliado"
+            <button 
+              onClick={openWhatsApp}
               className="relative group bg-gradient-to-r from-[#C71C27] to-red-600 text-white px-10 py-4 text-xl font-serif font-bold hover:from-red-600 hover:to-[#C71C27] transition-all duration-500 transform hover:scale-110 shadow-2xl"
             >
               <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/20 to-transparent transform -skew-x-12 translate-x-full group-hover:translate-x-[-200%] transition-transform duration-700"></div>
               <div className="flex items-center gap-3 relative z-10">
                 <Zap size={28} />
-                DESCOBRIR A EXCELÊNCIA
+                {getTranslation('discoverExcellence', currentLanguage)}
               </div>
-            </Link>
+            </button>
             
-            <Link 
-              to="/contato"
+            <button 
+              onClick={openWhatsApp}
               className="relative group border-4 border-white text-white px-10 py-4 text-xl font-serif font-bold hover:bg-white hover:text-[#552B18] transition-all duration-500 transform hover:scale-110 shadow-2xl"
             >
               <div className="absolute inset-0 bg-white transform scale-x-0 group-hover:scale-x-100 transition-transform duration-500 origin-left"></div>
-              <span className="relative z-10">DESCOBRIR MAIS</span>
-            </Link>
+              <span className="relative z-10">{getTranslation('discoverMore', currentLanguage)}</span>
+            </button>
           </div>
           
           {/* Classical separator */}
@@ -620,7 +636,7 @@ const Home = () => {
           </div>
           
           <p className="text-lg text-white/70 font-serif italic mt-8">
-            "Elevando o padrão de excelência no café brasileiro"
+            "{getTranslation('elevatingStandard', currentLanguage)}"
           </p>
         </div>
       </section>

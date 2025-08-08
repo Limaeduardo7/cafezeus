@@ -16,14 +16,14 @@ const HeroSlider = () => {
       type: 'video'
     },
     {
-      src: 'https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2340&q=80',
+      src: '/fragrant-coffee-beans-in-the-roaster-2023-11-27-05-11-15-utc.mp4',
       alt: 'Café Zeus - Café Gourmet Premium',
-      type: 'image'
+      type: 'video'
     },
     {
-      src: 'https://images.unsplash.com/photo-1504627298434-2119d6928e93?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2340&q=80',
-      alt: 'Café Zeus - Grãos Gourmet',
-      type: 'image'
+      src: '/Untitled design (1).mp4',
+      alt: 'Café Zeus - Design Premium',
+      type: 'video'
     }
   ];
 
@@ -67,8 +67,19 @@ const HeroSlider = () => {
               muted
               loop
               playsInline
+              preload="metadata"
+              onLoadStart={() => console.log('Video loading:', slide.src)}
+              onError={(e) => console.error('Video error:', slide.src, e)}
             >
-              <source src={slide.src} type="video/mp4" />
+              {slide.src.endsWith('.mov') ? (
+                <>
+                  <source src={slide.src} type="video/quicktime" />
+                  <source src={slide.src} type="video/mp4" />
+                </>
+              ) : (
+                <source src={slide.src} type="video/mp4" />
+              )}
+              Seu navegador não suporta o elemento de vídeo.
             </video>
           ) : (
             <div
